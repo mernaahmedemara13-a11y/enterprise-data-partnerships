@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Enterprise Data Partnerships — exploring compensated partnerships around company-owned workflows, SOPs, QA processes, templates, and permissible operational knowledge for AI training and evaluation." />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Enterprise Data Partnerships | Merna Emara</title>
+  <style>
+    :root{
+      --bg:#07111f;
+      --bg2:#0b1626;
+      --card:#0e1b2e;
+      --card2:#10233a;
+      --text:#f5f7fb;
+      --muted:#aab7c9;
+      --line:rgba(255,255,255,.10);
+      --accent:#72e6d1;
+      --accent2:#8bbcff;
+      --dark:#06101c;
+      --good:#9cf0df;
+      --danger:#ffc4c4;
+      --shadow:0 24px 60px rgba(0,0,0,.26);
+      --radius:22px;
+      --max:1120px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(114,230,209,.12), transparent 34%),
+        radial-gradient(circle at 88% 10%, rgba(139,188,255,.12), transparent 32%),
+        linear-gradient(180deg,var(--bg),var(--bg2));
+      line-height:1.6;
+    }
+
+    a{color:inherit}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    nav{
+      position:sticky;top:0;z-index:20;
+      backdrop-filter:blur(18px);
+      background:rgba(7,17,31,.72);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      min-height:68px;
+      display:flex;align-items:center;justify-content:space-between;gap:20px
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.02em
+    }
+    .mark{
+      width:36px;height:36px;border-radius:11px;
+      background:
+        linear-gradient(135deg,rgba(114,230,209,.95),rgba(139,188,255,.96));
+      box-shadow:0 8px 22px rgba(114,230,209,.18);
+      position:relative;
+    }
+    .mark:before,.mark:after{
+      content:"";position:absolute;background:var(--dark);border-radius:999px
+    }
+    .mark:before{width:17px;height:4px;left:9px;top:10px;transform:rotate(-28deg)}
+    .mark:after{width:17px;height:4px;left:10px;top:21px;transform:rotate(28deg)}
+    .nav-links{display:flex;align-items:center;gap:22px;font-size:14px;color:var(--muted)}
+    .nav-links a{text-decoration:none}
+    .nav-links a:hover{color:var(--text)}
+
+    .hero{padding:92px 0 64px}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:9px;
+      padding:7px 11px;border:1px solid var(--line);border-radius:999px;
+      color:#d5e6f7;background:rgba(255,255,255,.035);font-size:13px;font-weight:650
+    }
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px var(--accent)}
+    h1{
+      max-width:900px;margin:22px 0 20px;
+      font-size:clamp(44px,7vw,82px);line-height:1.02;letter-spacing:-.055em;
+    }
+    .gradient{
+      background:linear-gradient(100deg,var(--accent),#d8fff7 50%,var(--accent2));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .lead{
+      max-width:780px;color:#bdc9d9;font-size:clamp(18px,2.1vw,22px);
+      margin:0 0 30px;
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      min-height:48px;padding:0 18px;border-radius:12px;text-decoration:none;font-weight:720;
+      border:1px solid var(--line);transition:.18s ease;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--accent),#9df3e3);
+      color:#072019;border-color:transparent;
+      box-shadow:0 12px 30px rgba(114,230,209,.15);
+    }
+    .btn-secondary{background:rgba(255,255,255,.035);color:var(--text)}
+    .btn:hover{transform:translateY(-1px)}
+    .trustline{
+      display:flex;flex-wrap:wrap;gap:18px;margin-top:40px;color:var(--muted);font-size:14px
+    }
+    .trustline span{display:flex;align-items:center;gap:7px}
+    .check{color:var(--accent);font-weight:900}
+
+    section{padding:64px 0}
+    .section-head{max-width:760px;margin-bottom:30px}
+    .kicker{font-size:13px;text-transform:uppercase;letter-spacing:.16em;color:var(--accent);font-weight:800}
+    h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.035em;line-height:1.1;margin:8px 0 12px}
+    .sub{color:var(--muted);font-size:18px;margin:0}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{
+      background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.025));
+      border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);
+    }
+    .card h3{font-size:19px;margin:12px 0 8px;letter-spacing:-.02em}
+    .card p{margin:0;color:var(--muted)}
+    .icon{
+      width:42px;height:42px;display:grid;place-items:center;border-radius:12px;
+      border:1px solid var(--line);background:rgba(114,230,209,.07);font-weight:900;color:var(--accent)
+    }
+
+    .two{display:grid;grid-template-columns:1.03fr .97fr;gap:18px}
+    .list{display:grid;gap:11px;margin-top:20px}
+    .item{
+      display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)
+    }
+    .item:last-child{border-bottom:0}
+    .bullet{
+      flex:0 0 24px;width:24px;height:24px;border-radius:7px;
+      display:grid;place-items:center;background:rgba(114,230,209,.09);color:var(--good);font-weight:900
+    }
+    .bullet.no{background:rgba(255,140,140,.08);color:var(--danger)}
+    .item strong{display:block;margin-bottom:2px}
+    .item small{display:block;color:var(--muted);font-size:14px}
+
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .step{
+      border:1px solid var(--line);border-radius:18px;padding:22px;
+      background:rgba(255,255,255,.025)
+    }
+    .num{
+      width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+      background:linear-gradient(135deg,rgba(114,230,209,.18),rgba(139,188,255,.15));
+      border:1px solid rgba(114,230,209,.18);color:var(--accent);font-weight:850;margin-bottom:15px
+    }
+    .step h3{margin:0 0 6px;font-size:17px}
+    .step p{margin:0;color:var(--muted);font-size:14px}
+
+    .fit-grid{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px
+    }
+    .pill{
+      border:1px solid var(--line);border-radius:14px;padding:14px 15px;
+      background:rgba(255,255,255,.025);font-size:14px;color:#d7e2ef
+    }
+
+    .privacy{
+      border:1px solid rgba(114,230,209,.18);
+      background:
+        radial-gradient(circle at 10% 10%,rgba(114,230,209,.11),transparent 33%),
+        linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.025));
+    }
+    .privacy strong{color:#ecfffb}
+
+    .cta{
+      padding:34px;border-radius:26px;border:1px solid var(--line);
+      background:
+        radial-gradient(circle at 82% 20%,rgba(139,188,255,.14),transparent 32%),
+        radial-gradient(circle at 12% 15%,rgba(114,230,209,.14),transparent 32%),
+        rgba(255,255,255,.03);
+      display:flex;justify-content:space-between;align-items:center;gap:28px;
+    }
+    .cta h2{margin-top:0}
+    .cta p{color:var(--muted);max-width:680px;margin-bottom:0}
+    .contact-actions{display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0}
+
+    footer{
+      padding:28px 0 44px;border-top:1px solid var(--line);color:#8494a9;font-size:13px
+    }
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .disclaimer{max-width:760px}
+
+    @media (max-width:900px){
+      .grid,.steps{grid-template-columns:repeat(2,1fr)}
+      .two{grid-template-columns:1fr}
+      .fit-grid{grid-template-columns:repeat(2,1fr)}
+      .nav-links{display:none}
+      .cta{align-items:flex-start;flex-direction:column}
+    }
+    @media (max-width:600px){
+      .wrap{width:min(var(--max),calc(100% - 24px))}
+      .hero{padding-top:62px}
+      .grid,.steps,.fit-grid{grid-template-columns:1fr}
+      .card,.cta{padding:20px}
+      h1{font-size:44px}
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="wrap nav-inner">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+        <span>Enterprise Data Partnerships</span>
+      </div>
+      <div class="nav-links">
+        <a href="#assets">What we look for</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#process">How it works</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="wrap">
+        <div class="eyebrow"><span class="dot"></span> Enterprise partnership outreach</div>
+        <h1>Turn operational know-how into <span class="gradient">AI-ready value.</span></h1>
+        <p class="lead">
+          I work with operationally mature companies to explore partnerships around company-owned or otherwise permissible
+          workflows, SOPs, QA processes, templates, and process knowledge that may support AI training and evaluation.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Explore partnership fit →</a>
+          <a class="btn btn-secondary" href="#privacy">See privacy boundaries</a>
+        </div>
+        <div class="trustline">
+          <span><b class="check">✓</b> No customer databases</span>
+          <span><b class="check">✓</b> No employee or candidate PII</span>
+          <span><b class="check">✓</b> No confidential third-party material without permission</span>
+        </div>
+      </div>
+    </header>
+
+    <section id="assets">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">What may be valuable</div>
+          <h2>Real operating knowledge, not random data.</h2>
+          <p class="sub">
+            The strongest partnerships start with repeatable, documented processes that show how real work is executed, reviewed, and improved.
+          </p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="icon">S</div>
+            <h3>SOPs & playbooks</h3>
+            <p>Role-specific procedures, operating manuals, checklists, escalation paths, and repeatable execution guidance.</p>
+          </div>
+          <div class="card">
+            <div class="icon">W</div>
+            <h3>Workflow documentation</h3>
+            <p>Process maps, handoffs, approvals, exception handling, project operations, and structured task sequences.</p>
+          </div>
+          <div class="card">
+            <div class="icon">Q</div>
+            <h3>QA & evaluation frameworks</h3>
+            <p>Quality-control processes, review criteria, scoring frameworks, audit steps, and feedback loops.</p>
+          </div>
+          <div class="card">
+            <div class="icon">T</div>
+            <h3>Training materials</h3>
+            <p>Onboarding guides, internal learning materials, role instructions, and operational training documentation.</p>
+          </div>
+          <div class="card">
+            <div class="icon">M</div>
+            <h3>Templates & frameworks</h3>
+            <p>Reusable forms, planning templates, decision frameworks, intake structures, and standardized operating artifacts.</p>
+          </div>
+          <div class="card">
+            <div class="icon">D</div>
+            <h3>De-identified examples</h3>
+            <p>Permissible operational examples that can be sanitized or de-identified while preserving useful workflow structure.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="wrap">
+        <div class="two">
+          <div class="card privacy">
+            <div class="kicker">Privacy & permissions</div>
+            <h2>Clear boundaries from the start.</h2>
+            <p class="sub">
+              The purpose is to evaluate eligible operational knowledge — not to collect sensitive databases or confidential client material.
+            </p>
+            <div class="list">
+              <div class="item">
+                <div class="bullet">✓</div>
+                <div><strong>Company-owned or permissible materials</strong><small>Only assets the company has the right to evaluate for participation.</small></div>
+              </div>
+              <div class="item">
+                <div class="bullet">✓</div>
+                <div><strong>Sanitization and de-identification</strong><small>Sensitive or identifying information should be removed where applicable.</small></div>
+              </div>
+              <div class="item">
+                <div class="bullet">✓</div>
+                <div><strong>Underlying ownership remains with the company</strong><small>Eligibility and permitted use are confirmed before any partnership proceeds.</small></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="kicker">Out of scope</div>
+            <h2>What I am not asking for.</h2>
+            <div class="list">
+              <div class="item">
+                <div class="bullet no">×</div>
+                <div><strong>Customer databases</strong><small>No bulk customer records or customer-controlled datasets.</small></div>
+              </div>
+              <div class="item">
+                <div class="bullet no">×</div>
+                <div><strong>Personal information</strong><small>No employee, candidate, patient, or customer PII.</small></div>
+              </div>
+              <div class="item">
+                <div class="bullet no">×</div>
+                <div><strong>Confidential client material</strong><small>No third-party confidential or proprietary information without appropriate rights.</small></div>
+              </div>
+              <div class="item">
+                <div class="bullet no">×</div>
+                <div><strong>Credentials or security secrets</strong><small>No passwords, access tokens, private keys, or sensitive security configuration.</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">How it works</div>
+          <h2>A lightweight qualification process.</h2>
+          <p class="sub">No commitment is implied by an initial conversation. The first step is simply determining whether there is a legitimate fit.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <h3>Fit review</h3>
+            <p>Understand the company, operating model, team scale, and types of workflows or documentation maintained.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h3>Asset qualification</h3>
+            <p>Identify which SOPs, frameworks, workflows, templates, or other artifacts may be relevant and permissible.</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h3>Privacy check</h3>
+            <p>Confirm ownership, permissions, confidentiality boundaries, and any sanitization or de-identification requirements.</p>
+          </div>
+          <div class="step">
+            <div class="num">4</div>
+            <h3>Partnership evaluation</h3>
+            <p>Eligible opportunities may be evaluated for compensation based on scope, complexity, uniqueness, and quality.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Who may be a good fit</div>
+          <h2>Operationally mature, workflow-heavy companies.</h2>
+          <p class="sub">Especially organizations with established teams, documented processes, recurring work, and clear quality or decision frameworks.</p>
+        </div>
+        <div class="fit-grid">
+          <div class="pill">B2B SaaS</div>
+          <div class="pill">Recruiting & HR</div>
+          <div class="pill">Customer Support Ops</div>
+          <div class="pill">BPO & Professional Services</div>
+          <div class="pill">Workforce Management</div>
+          <div class="pill">Compliance & Legal Ops</div>
+          <div class="pill">Healthcare Administration</div>
+          <div class="pill">Logistics & Operations</div>
+          <div class="pill">Finance Operations</div>
+          <div class="pill">Project Management</div>
+          <div class="pill">Enterprise Software</div>
+          <div class="pill">AI-enabled Operations</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="cta">
+          <div>
+            <div class="kicker">Contact</div>
+            <h2>See if there is a fit.</h2>
+            <p>
+              If your company maintains mature SOPs, workflows, QA processes, process documentation, or other repeatable operational knowledge,
+              I’m happy to explore whether it may be relevant.
+            </p>
+            <p style="margin-top:14px;color:#dce6f2"><strong>Merna Emara</strong><br>
+<span style="color:#9fb0c3">Enterprise Data Partnerships</span><br>
+<a href="mailto:mernaahmedemara13@gmail.com" style="color:#dce6f2;text-decoration:none">mernaahmedemara13@gmail.com</a><br>
+<a href="https://www.linkedin.com/in/merna-emara-b60b95133/" target="_blank" rel="noopener" style="color:#9fb0c3;text-decoration:none">LinkedIn Profile</a>
+</p>
+          </div>
+          <div class="contact-actions">
+            <!-- Replace mernaahmedemara13@gmail.com with your real Gmail address -->
+            <a class="btn btn-primary" href="mailto:mernaahmedemara13@gmail.com?subject=Enterprise%20Data%20Partnership%20Inquiry">Email Merna</a>
+            <!-- Replace https://www.linkedin.com/in/merna-emara-b60b95133/ with your real LinkedIn profile URL -->
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/merna-emara-b60b95133/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© 2026 Merna Emara · Enterprise Data Partnerships</div>
+      <div class="disclaimer">
+        This page describes independent partnership outreach and does not imply affiliation with any third-party company or AI lab unless explicitly stated.
+        Partnership eligibility, permitted use, data handling, and compensation are subject to review and agreement.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
